@@ -9,15 +9,16 @@ from fastapi.responses import StreamingResponse
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 import io
+import os
 from datetime import datetime
 
 # Configuración del pool de conexiones a MySQL
 dbconfig = {
-    "host": "bbjrfwj5xrb3fcgqpwxc-mysql.services.clever-cloud.com",
-    "user": "ufbujgocab40kupx",
-    "password": "MBm4qsvERnRwtB4TJTWh",
-    "database": "bbjrfwj5xrb3fcgqpwxc",
-    "port": 3306,
+    "host": os.getenv("MYSQLHOST", "caboose.proxy.rlwy.net"),
+    "user": os.getenv("MYSQLUSER", "root"),
+    "password": os.getenv("MYSQLPASSWORD", ""),
+    "database": os.getenv("MYSQLDATABASE", "railway"),
+    "port": int(os.getenv("MYSQLPORT", "28182")),
     "connection_timeout": 10
 }
 
